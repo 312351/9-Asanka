@@ -1,0 +1,65 @@
+// Define database connection via the `DATABASE_URL` env var
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// Define custom output path for generated Prisma Client
+generator client {
+  provider = "prisma-client-js"
+  output   = "/app/generated/prisma-client"
+}
+
+// Example data model
+model User {
+  id        Int      @id @default(autoincrement())
+  createdAt DateTime @default(now())
+  fullname String 
+  username String?
+  email     String?   @unique
+  name      String?
+  birth_date  DateTime @map("Birth_Date")
+}
+
+
+
+model JudulAnime{
+    id    Int   @id @default(autoincrement())
+    judul String?
+    tanggal DateTime
+    sinopsis String
+    
+  Genre_Anime Genre_Anime[]
+  Animes Anime[]
+    @@map("JudulAnime")
+}
+
+model Genre{
+  id    Int   @id @default(autoincrement())
+  genre String? @unique
+  descipt String?
+  Genre_Anime Genre_Anime[]
+}
+model Genre_Anime{
+  id    Int   @id @default(autoincrement())
+  judulAnime    JudulAnime  @relation(fields: [JudulAnimeId], references: [id], onDelete: Cascade)
+  JudulAnimeId  Int
+  genre         Genre       @relation(fields: [GenreId], references: [id], onDelete: Cascade)
+  GenreId       Int
+}
+
+model Char_Fiksi{
+  id    Int   @id @default(autoincrement())
+  nama_char  String? @unique
+  Animes Anime[]
+}
+
+
+model Anime{
+  id    Int   @id @default(autoincrement())
+  nama_char Char_Fiksi @relation(fields: [nama_charId], references: [id]) 
+  nama_charId Int
+  judul JudulAnime @relation(fields: [Genre_AnimeId], references: [id])
+  Genre_AnimeId Int
+  
+}
