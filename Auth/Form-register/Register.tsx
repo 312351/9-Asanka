@@ -55,8 +55,8 @@ const Register = () => {
       </div>
 
       {/* Form Register */}
-      <form onSubmit={handleSubmit}>
-        <div className="w-full flex flex-col">
+      <form onSubmit={handleSubmit}  className='text-black border-0 border-[#0000]'>
+        <div className="w-full flex flex-col ">
           <label htmlFor="fullname" className="text-black opacity-35">Full Name</label>
           <input
             type="text"

@@ -21,10 +21,10 @@ useEffect(() =>{
     return () => window.removeEventListener("scroll",handleScroll)
 },[]);
   return (
-    <div className='w-full min-h-[10vh] bg-white relative'>
+    <div className='w-full min-h-[1vh] bg-white relative'>
         <header 
         ref={headerRef}
-        className={`${isScrolled? "fixed bg-black" :""} w-full min-h-[10vh] px-14 flex flex-row justify-center items-center bg-white z-50`}>
+        className={`${isScrolled? "fixed bg-black" :""} w-full min-h-[5vh] px-14 flex flex-row justify-center items-center bg-white z-50`}>
             <div className=''>
                 <Image src={'/Header/IconyaKyou.png'} alt='' width={175} height={50}/>
             </div>
