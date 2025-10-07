@@ -24,3 +24,18 @@ body {
     color: var(--foreground);
     @apply bg-background text-foreground font-sans;
 }
+
+.overflow-scroll-hidden ,.overflow-hidden{
+  scrollbar-width:none;
+}
+
+/* Hilangkan scrollbar di semua browser */
+.scrollbar-hide::-webkit-scrollbar {
+  display: none; /* Chrome, Safari, Opera */
+}
+
+.scrollbar-hide {
+  -ms-overflow-style: none;  /* IE dan Edge */
+  scrollbar-width: none;     /* Firefox */
+}
+

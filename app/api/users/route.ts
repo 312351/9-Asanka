@@ -1,23 +1,35 @@
 import { NextResponse } from "next/server";
-import { prisma } from "@/lib/prisma"
+import { PrismaClient } from "@prisma/client";
 
-export async function POST(req: Request) {
+const prisma = new PrismaClient();
+
+export async function POST(request: Request) {
   try {
-    const body = await req.json();
+    const { fullname, email, username, password, birth_date } = await request.json();
 
     const user = await prisma.user.create({
       data: {
-        fullname: body.fullname,
-        username: body.username,
-        email: body.email,
-        password: body.password,
-        Birth_Date: body.birth_date
+        fullname,
+        email,
+        username,
+        password,
+        birth_date: new Date(birth_date), // konversi string ke Date
       },
     });
 
     return NextResponse.json(user, { status: 201 });
   } catch (error) {
-    console.error("Error creating user:", error);
-    return NextResponse.json({ error: "Failed to create user" }, { status: 500 });
+    console.error("POST error:", error);
+    return NextResponse.json({ error: "Gagal menambahkan user" }, { status: 500 });
+  }
+}
+
+export async function GET() {
+  try {
+    const users = await prisma.user.findMany();
+    return NextResponse.json(users, { status: 200 });
+  } catch (error) {
+    console.error("GET error:", error);
+    return NextResponse.json({ error: "Gagal mengambil data" }, { status: 500 });
   }
 }
